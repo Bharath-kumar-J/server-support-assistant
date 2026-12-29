@@ -1,0 +1,13 @@
+{
+  "questions": 26,
+  "correct": 20,
+  "wrongly_declined": [
+    "Flash disk has 5 percent life remaining",
+    "Fans going crazy, sounds like an airplane",
+    "Air coming out of the rack is burning hot",
+    "Machine is totally dead, no lights",
+    "Installed 64 GB but the system says 32",
+    "Which RAM slot has the bad stick?"
+  ],
+  "wrongly_answered": []
+}

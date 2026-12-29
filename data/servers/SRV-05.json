@@ -1,0 +1,273 @@
+{
+  "Id": "SRV-05",
+  "System": {
+    "HostName": "app-01",
+    "Model": "ProLiant DL380 Gen11",
+    "SerialNumber": "DEMO-0005",
+    "PowerState": "On",
+    "BiosVersion": "DEMO v1.40",
+    "MemorySummary": {
+      "TotalSystemMemoryGiB": 128
+    },
+    "Status": {
+      "State": "Enabled",
+      "Health": "OK",
+      "HealthRollup": "Warning"
+    }
+  },
+  "Manager": {
+    "Model": "iLO 6",
+    "FirmwareVersion": "iLO 6 v1.64",
+    "Status": {
+      "State": "Enabled",
+      "Health": "OK"
+    }
+  },
+  "Thermal": {
+    "Fans": [
+      {
+        "Name": "Fan 1",
+        "Reading": 28,
+        "ReadingUnits": "Percent",
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "Name": "Fan 2",
+        "Reading": 28,
+        "ReadingUnits": "Percent",
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "Name": "Fan 3",
+        "Reading": 28,
+        "ReadingUnits": "Percent",
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "Name": "Fan 4",
+        "Reading": 28,
+        "ReadingUnits": "Percent",
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "Name": "Fan 5",
+        "Reading": 28,
+        "ReadingUnits": "Percent",
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "Name": "Fan 6",
+        "Reading": 28,
+        "ReadingUnits": "Percent",
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      }
+    ],
+    "Temperatures": [
+      {
+        "Name": "01-Inlet Ambient",
+        "PhysicalContext": "Intake",
+        "ReadingCelsius": 22,
+        "UpperThresholdCritical": 42,
+        "UpperThresholdFatal": 47,
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "Name": "02-CPU 1",
+        "PhysicalContext": "CPU",
+        "ReadingCelsius": 45,
+        "UpperThresholdCritical": 70,
+        "UpperThresholdFatal": null,
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "Name": "20-Exhaust",
+        "PhysicalContext": "Exhaust",
+        "ReadingCelsius": 34,
+        "UpperThresholdCritical": 75,
+        "UpperThresholdFatal": 80,
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      }
+    ]
+  },
+  "Power": {
+    "PowerSupplies": [
+      {
+        "MemberId": "0",
+        "Name": "Power Supply 1",
+        "LineInputVoltage": 230,
+        "LastPowerOutputWatts": 180,
+        "Status": {
+          "State": "Enabled",
+          "Health": "OK"
+        }
+      },
+      {
+        "MemberId": "1",
+        "Name": "Power Supply 2",
+        "LineInputVoltage": 0,
+        "LastPowerOutputWatts": 0,
+        "Status": {
+          "State": "UnavailableOffline",
+          "Health": "Critical"
+        }
+      }
+    ],
+    "Redundancy": [
+      {
+        "MemberId": "0",
+        "Name": "Power Supply Redundancy Group",
+        "MinNumNeeded": 1,
+        "MaxNumSupported": 2,
+        "Status": {
+          "State": "Enabled",
+          "Health": "Warning"
+        }
+      }
+    ]
+  },
+  "Drives": [
+    {
+      "Id": "1",
+      "Name": "Drive Bay 1",
+      "MediaType": "SSD",
+      "Protocol": "SAS",
+      "CapacityBytes": 960000000000,
+      "FailurePredicted": false,
+      "PredictedMediaLifeLeftPercent": 91,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "Id": "2",
+      "Name": "Drive Bay 2",
+      "MediaType": "SSD",
+      "Protocol": "SAS",
+      "CapacityBytes": 960000000000,
+      "FailurePredicted": false,
+      "PredictedMediaLifeLeftPercent": 91,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "Id": "3",
+      "Name": "Drive Bay 3",
+      "MediaType": "SSD",
+      "Protocol": "SAS",
+      "CapacityBytes": 960000000000,
+      "FailurePredicted": false,
+      "PredictedMediaLifeLeftPercent": 91,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "Id": "4",
+      "Name": "Drive Bay 4",
+      "MediaType": "SSD",
+      "Protocol": "SAS",
+      "CapacityBytes": 960000000000,
+      "FailurePredicted": false,
+      "PredictedMediaLifeLeftPercent": 91,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "Id": "5",
+      "Name": "Drive Bay 5",
+      "MediaType": "SSD",
+      "Protocol": "SAS",
+      "CapacityBytes": 960000000000,
+      "FailurePredicted": false,
+      "PredictedMediaLifeLeftPercent": 91,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "Id": "6",
+      "Name": "Drive Bay 6",
+      "MediaType": "SSD",
+      "Protocol": "SAS",
+      "CapacityBytes": 960000000000,
+      "FailurePredicted": false,
+      "PredictedMediaLifeLeftPercent": 91,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    }
+  ],
+  "Memory": [
+    {
+      "DeviceLocator": "PROC 1 DIMM 1",
+      "CapacityMiB": 32768,
+      "MemoryDeviceType": "DDR5",
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "DeviceLocator": "PROC 1 DIMM 3",
+      "CapacityMiB": 32768,
+      "MemoryDeviceType": "DDR5",
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "DeviceLocator": "PROC 1 DIMM 10",
+      "CapacityMiB": 32768,
+      "MemoryDeviceType": "DDR5",
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    },
+    {
+      "DeviceLocator": "PROC 1 DIMM 12",
+      "CapacityMiB": 32768,
+      "MemoryDeviceType": "DDR5",
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    }
+  ]
+}

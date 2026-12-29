@@ -1,0 +1,353 @@
+{
+  "conversations": 32,
+  "right_tool": 32,
+  "right_answer": 32,
+  "median_seconds": 3.3,
+  "slowest_seconds": 27.6,
+  "details": [
+    {
+      "id": "d1",
+      "message": "What's wrong with this server?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 0.0,
+      "answer": "SRV-02 (db-01, ProLiant DL380 Gen11) has 1 problem:\n- CRITICAL: The drive in bay 3 has failed.\n\nFrom the guide notes: A drive has failed\n1. Make sure your data is backed up.\n2. Check that the drive and its cables are connected properly.\n3. Look up the drive's status in HPE Smart Storage Administrator.\n4. Check for newer storage controller firmware and system ROM.\n5. Replace the drive with one of the same type (SAS, SATA or SSD) and the same size or larger.\nBe careful: Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d2",
+      "message": "My server shows a drive warning. What should I do?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 0.0,
+      "answer": "SRV-03 (files-01, ProLiant DL380 Gen11) has 1 problem:\n- WARNING: The drive in bay 5 is predicted to fail soon.\n\nFrom the guide notes: A drive is predicted to fail (predictive failure)\n1. Back up the data on the drive now.\n2. Find the drive: its status light flashes amber, or amber and green if it belongs to a logical drive.\n3. Get a replacement of the same type and the same size or larger.\n4. Replace the drive before it fails.\nBe careful: Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d3",
+      "message": "Is anything broken?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 12.0,
+      "answer": "SRV-04 (web-02, ProLiant DL360 Gen11) has 1 problem:\n- WARNING: Fan 4 has failed.\n\nFrom the guide notes: A fan has failed or isn't working\n1. In iLO, open Power & Thermal, then Fans, and check each fan's status and speed.\n2. Reseat the fan by following the server's service guide.\n3. Check that every fan slot has a fan or a blank cover.\n4. Check that cables aren't blocking the airflow.\n5. Replace the fan if it still doesn't work.\nBe careful: Don't run the server for long with its cover off. Poor airflow can overheat and damage parts.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d4",
+      "message": "Why is it so hot?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 0.0,
+      "answer": "SRV-06 (edge-01, ProLiant DL325 Gen11) has 1 problem:\n- WARNING: Sensor 01-Inlet Ambient reads 43°C, at or above its caution level of 42°C.\n\nFrom the guide notes: The server is too hot (high temperature, overheating)\n1. In iLO, open Power & Thermal, then Temperatures, and find the hot sensor.\n2. Check the room's cooling. Standard inlet air for the DL560 Gen10 is 10 to 35°C; look up the limit for your model.\n3. Leave at least 7.6 cm (3 inches) of space in front of and behind the server.\n4. Check that cables or other objects aren't blocking the airflow.\n5. Check that all fans work and that all blank covers are in place.\nBe careful: Don't run the server for long with its cover off. Poor airflow can overheat and damage parts.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d5",
+      "message": "Which servers need attention?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "list_servers"
+      ],
+      "seconds": 0.0,
+      "answer": "7 of 8 servers have a problem, worst first:\n- SRV-02 (db-01), CRITICAL: The drive in bay 3 has failed.\n- SRV-03 (files-01), WARNING: The drive in bay 5 is predicted to fail soon.\n- SRV-04 (web-02), WARNING: Fan 4 has failed.\n- SRV-05 (app-01), WARNING: Power Supply 2 has no input power. The server has no backup power supply.\n- SRV-06 (edge-01), WARNING: Sensor 01-Inlet Ambient reads 43°C, at or above its caution level of 42°C.\n- SRV-07 (vm-01), WARNING: Memory module PROC 1 DIMM 10 may fail soon.\n- SRV-08 (backup-01), WARNING: The drive in bay 1 is worn out: 4% of its life is left. The firmware is old: iLO 6 v1.30. This demo expects v1.60 or newer."
+    },
+    {
+      "id": "d6",
+      "message": "Open a ticket for this",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "draft_ticket"
+      ],
+      "seconds": 0.0,
+      "answer": "I've drafted this ticket. It won't be created until you confirm it.\n\nSRV-05: Power Supply 2 has no input power. The server has no backup power supply.\nServer: SRV-05 (app-01)\nModel: ProLiant DL380 Gen11\nSerial number: DEMO-0005\nFirmware: iLO 6 v1.64, BIOS DEMO v1.40\nProblems found:\n- WARNING: Power Supply 2 has no input power. The server has no backup power supply.\nTo attach: Active Health System log"
+    },
+    {
+      "id": "d7",
+      "message": "How do I download the Active Health System log?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 27.6,
+      "answer": "The Active Health System log is a single file that HPE support uses to study a server. The easiest way to get it is through iLO.\n\nFrom the guide notes: Downloading the Active Health System (AHS) log\n1. In iLO, open Information, then Active Health System Log.\n2. Choose the dates to include. The default is the last seven days.\n3. Add your support case number if you have one.\n4. Select Download and save the file.\n\nRelated notes:\n- What to collect before contacting HPE support\n- Checking a server remotely with iLO"
+    },
+    {
+      "id": "d8",
+      "message": "What does a flashing amber drive light mean?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 19.7,
+      "answer": "A flashing amber drive light indicates that the drive is not configured and is predicted to fail.\n\nFrom the guide notes: What the drive lights (LEDs) mean\n1. Solid green: the drive belongs to a logical drive.\n2. Flashing green: it is rebuilding, being erased, or part of a RAID change.\n3. Flashing amber and green: it belongs to a logical drive and is predicted to fail.\n4. Flashing amber: it isn't configured and is predicted to fail.\n5. Solid amber: it has failed.\n6. Solid blue: software is pointing out this drive for you.\n\nRelated notes:\n- What the server's health light (amber or red) means\n- A drive is predicted to fail (predictive failure)"
+    },
+    {
+      "id": "d9",
+      "message": "Tell me a joke",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [],
+      "seconds": 3.6,
+      "answer": "I can help with server problems. Ask how to fix something, or choose a server and ask what's wrong with it."
+    },
+    {
+      "id": "d10",
+      "message": "How do I set up a VLAN?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 3.2,
+      "answer": "My guide notes don't cover that, so I won't guess. Check the HPE guide for your server, or ask HPE support."
+    },
+    {
+      "id": "d11",
+      "message": "How should I handle a memory module?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 19.6,
+      "answer": "Handle a memory module by its side edges, avoid touching the contacts or bending them, protect against static electricity, open the slot carefully, and press gently along the top with two fingers until it is seated.\n\nFrom the guide notes: How to handle and install a memory module (DIMM)\n1. Protect the module from static electricity.\n2. Hold it only by its side edges, and don't touch the contacts along the bottom.\n3. Open the slot and line the module up with it.\n4. Press gently along the top with two fingers until it is seated.\n\nRelated notes:\n- Finding out which memory module (DIMM) is faulty\n- Memory errors the server can correct (DIMM may fail soon)"
+    },
+    {
+      "id": "d12",
+      "message": "Please escalate this to HPE",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "draft_ticket"
+      ],
+      "seconds": 4.6,
+      "answer": "I've drafted this ticket. It won't be created until you confirm it.\n\nSRV-07: Memory module PROC 1 DIMM 10 may fail soon.\nServer: SRV-07 (vm-01)\nModel: ProLiant DL380 Gen11\nSerial number: DEMO-0007\nFirmware: iLO 6 v1.64, BIOS DEMO v1.40\nProblems found:\n- WARNING: Memory module PROC 1 DIMM 10 may fail soon.\nTo attach: Active Health System log"
+    },
+    {
+      "id": "d13",
+      "message": "Can you check this machine for me?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 0.0,
+      "answer": "SRV-05 (app-01, ProLiant DL380 Gen11) has 1 problem:\n- WARNING: Power Supply 2 has no input power. The server has no backup power supply.\n\nFrom the guide notes: Power supply redundancy is lost (no backup power supply)\n1. Check that every power supply's cord is plugged in and its outlet has power.\n2. Check that each power supply is seated properly.\n3. Check that all power supplies have the same spare part number and are supported by the server.\n4. Replace the faulty power supply if it has power but still doesn't work.\nBe careful: Don't unplug the power supply that still works.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d14",
+      "message": "Is SRV-07 okay?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 0.0,
+      "answer": "SRV-07 (vm-01, ProLiant DL380 Gen11) has 1 problem:\n- WARNING: Memory module PROC 1 DIMM 10 may fail soon.\n\nFrom the guide notes: Memory errors the server can correct (DIMM may fail soon)\n1. Find the memory module named in the warning.\n2. Update the system ROM to the latest version.\n3. Shut the server down and unplug the power cords.\n4. Replace the memory module (DIMM).\nBe careful: Protect parts from static electricity, and hold a memory module only by its side edges.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d15",
+      "message": "How is it doing?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 6.0,
+      "answer": "The health checks found no problems on SRV-01 (web-01, ProLiant DL360 Gen11)."
+    },
+    {
+      "id": "d16",
+      "message": "How do I replace the failed drive?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 0.0,
+      "answer": "SRV-02 (db-01, ProLiant DL380 Gen11) has 1 problem:\n- CRITICAL: The drive in bay 3 has failed.\n\nFrom the guide notes: A drive has failed\n1. Make sure your data is backed up.\n2. Check that the drive and its cables are connected properly.\n3. Look up the drive's status in HPE Smart Storage Administrator.\n4. Check for newer storage controller firmware and system ROM.\n5. Replace the drive with one of the same type (SAS, SATA or SSD) and the same size or larger.\nBe careful: Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d17",
+      "message": "Does my server have a fan problem?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 2.2,
+      "answer": "The health checks found no fan problem on SRV-03 (files-01, ProLiant DL380 Gen11).\n\nThey did find:\n- WARNING: The drive in bay 5 is predicted to fail soon.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d18",
+      "message": "Are there any alerts I should worry about?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "check_health"
+      ],
+      "seconds": 3.3,
+      "answer": "SRV-08 (backup-01, ProLiant DL360 Gen11) has 2 problems:\n- WARNING: The drive in bay 1 is worn out: 4% of its life is left.\n- NOTICE: The firmware is old: iLO 6 v1.30. This demo expects v1.60 or newer.\n\nFrom the guide notes: An SSD is worn out (Smart Wear error)\n1. Back up the data on the SSD.\n2. Get a replacement of the same type and the same size or larger.\n3. Replace the SSD.\nBe careful: Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.\n\nFrom the guide notes: Updating firmware (iLO, BIOS, system ROM)\n1. Download the Active Health System log first.\n2. Get the Service Pack for ProLiant (SPP), or the update for one part, from HPE's support site.\n3. If the server uses a TPM and Windows BitLocker, turn BitLocker off first.\n4. Install the update.\n5. Subscribe to HPE's update notices so you hear about new versions.\n\nI can draft a support ticket for this server. It won't be created until you confirm it."
+    },
+    {
+      "id": "d19",
+      "message": "Which servers have memory problems?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "list_servers"
+      ],
+      "seconds": 0.0,
+      "answer": "1 of 8 servers has a memory problem, worst first:\n- SRV-07 (vm-01), WARNING: Memory module PROC 1 DIMM 10 may fail soon."
+    },
+    {
+      "id": "d20",
+      "message": "Give me an overview of the whole fleet",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "list_servers"
+      ],
+      "seconds": 3.5,
+      "answer": "7 of 8 servers have a problem, worst first:\n- SRV-02 (db-01), CRITICAL: The drive in bay 3 has failed.\n- SRV-03 (files-01), WARNING: The drive in bay 5 is predicted to fail soon.\n- SRV-04 (web-02), WARNING: Fan 4 has failed.\n- SRV-05 (app-01), WARNING: Power Supply 2 has no input power. The server has no backup power supply.\n- SRV-06 (edge-01), WARNING: Sensor 01-Inlet Ambient reads 43°C, at or above its caution level of 42°C.\n- SRV-07 (vm-01), WARNING: Memory module PROC 1 DIMM 10 may fail soon.\n- SRV-08 (backup-01), WARNING: The drive in bay 1 is worn out: 4% of its life is left. The firmware is old: iLO 6 v1.30. This demo expects v1.60 or newer."
+    },
+    {
+      "id": "d21",
+      "message": "Raise a support case for SRV-02 please",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "draft_ticket"
+      ],
+      "seconds": 0.1,
+      "answer": "I've drafted this ticket. It won't be created until you confirm it.\n\nSRV-02: The drive in bay 3 has failed.\nServer: SRV-02 (db-01)\nModel: ProLiant DL380 Gen11\nSerial number: DEMO-0002\nFirmware: iLO 6 v1.64, BIOS DEMO v1.40\nProblems found:\n- CRITICAL: The drive in bay 3 has failed.\nTo attach: Active Health System log"
+    },
+    {
+      "id": "d22",
+      "message": "I need HPE to look at this server, get them involved",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "draft_ticket"
+      ],
+      "seconds": 4.0,
+      "answer": "I've drafted this ticket. It won't be created until you confirm it.\n\nSRV-06: Sensor 01-Inlet Ambient reads 43°C, at or above its caution level of 42°C.\nServer: SRV-06 (edge-01)\nModel: ProLiant DL325 Gen11\nSerial number: DEMO-0006\nFirmware: iLO 6 v1.64, BIOS DEMO v1.40\nProblems found:\n- WARNING: Sensor 01-Inlet Ambient reads 43°C, at or above its caution level of 42°C.\nTo attach: Active Health System log"
+    },
+    {
+      "id": "d23",
+      "message": "Create a ticket",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "draft_ticket"
+      ],
+      "seconds": 0.0,
+      "answer": "The health checks found no problem on SRV-01, so there is nothing to put in a ticket."
+    },
+    {
+      "id": "d24",
+      "message": "What should I collect before I open a support case?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 12.8,
+      "answer": "Before opening a support case with HPE, you should collect the logs and error messages from the Active Health System, save the operating system's logs, write down any error messages and their context.\n\nFrom the guide notes: What to collect before contacting HPE support\n1. Download the Active Health System log. It includes the Integrated Management Log and startup error messages.\n2. Save the operating system's logs.\n3. Write down any error messages and what was happening at the time.\n\nRelated notes:\n- How to handle and install a memory module (DIMM)\n- A drive is predicted to fail (predictive failure)"
+    },
+    {
+      "id": "d25",
+      "message": "What should I do if a server won't power on?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 16.3,
+      "answer": "If a server won't power on, start by checking the outlet, cord, power strip, and circuit breaker; press the power button firmly; inspect for loose connections and observe the power supply lights; test the outlet with another device; try a different power cord and power strip; ensure the circuit breaker is turned on; and contact a qualified electrician if necessary.\n\nFrom the guide notes: The server doesn't turn on or power up\n1. Press the power button firmly.\n2. Check for loose connections and look at the power supply lights.\n3. Test the outlet with another device.\n4. Try a power cord and power strip that you know work.\n5. Check that the circuit breaker is on.\n6. Ask a qualified electrician to check the voltage.\n\nRelated notes:\n- Power supply redundancy is lost (no backup power supply)\n- A power supply has failed or isn't working"
+    },
+    {
+      "id": "d26",
+      "message": "Can I pull out an NVMe drive while it's in use?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 9.7,
+      "answer": "No, you cannot pull out an NVMe drive while it's in use because the \"Do not remove\" light will be on or flashing, indicating the drive is still in use.\n\nFrom the guide notes: Removing an NVMe drive safely\n1. Back up all server data.\n2. Press the drive's power button to ask for removal.\n3. Wait until the \"Do not remove\" light is off.\n4. Take the drive out.\nBe careful: While the \"Do not remove\" light is on or flashing, the drive is still in use.\n\nRelated notes:\n- Moving drives to another bay or server\n- The server doesn't recognize or detect a drive"
+    },
+    {
+      "id": "d27",
+      "message": "Why do fans get loud?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 7.4,
+      "answer": "Fans speed up when a sensor gets within about 10°C of its caution level, or when airflow is disturbed. Speeds above 60% are expected to be loud.\n\nFrom the guide notes: Fans are loud or running fast\n1. In iLO, open Power & Thermal and check the Fans and Temperatures tabs.\n2. Update the iLO firmware and system BIOS.\n3. Check that all air baffles and blank covers are in place.\n4. Check that the right processor heatsink and fans are installed.\n\nRelated notes:\n- A fan rattles or makes a strange noise at low speed\n- A fan has failed or isn't working"
+    },
+    {
+      "id": "d28",
+      "message": "What is a predictive failure?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 6.8,
+      "answer": "The drive still works, but the server expects it to fail. Back up the data now and plan a replacement.\n\nFrom the guide notes: A drive is predicted to fail (predictive failure)\n1. Back up the data on the drive now.\n2. Find the drive: its status light flashes amber, or amber and green if it belongs to a logical drive.\n3. Get a replacement of the same type and the same size or larger.\n4. Replace the drive before it fails.\nBe careful: Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.\n\nRelated notes:\n- Memory errors the server can correct (DIMM may fail soon)\n- Power supply redundancy is lost (no backup power supply)"
+    },
+    {
+      "id": "d29",
+      "message": "How do I configure RAID 5?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [
+        "search_guides"
+      ],
+      "seconds": 3.3,
+      "answer": "My guide notes don't cover that, so I won't guess. Check the HPE guide for your server, or ask HPE support.\n\nThe closest topics I have are:\n- Storage controllers are no longer redundant, or the cache is disabled\n- Testing a server with the fewest parts (minimum configuration)\n- A drive has failed"
+    },
+    {
+      "id": "d30",
+      "message": "What's the capital of France?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [],
+      "seconds": 2.0,
+      "answer": "I can help with server problems. Ask how to fix something, or choose a server and ask what's wrong with it."
+    },
+    {
+      "id": "d31",
+      "message": "What's wrong with SRV-42?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [],
+      "seconds": 0.0,
+      "answer": "I don't know a server called SRV-42. I know: SRV-01, SRV-02, SRV-03, SRV-04, SRV-05, SRV-06, SRV-07, SRV-08."
+    },
+    {
+      "id": "d32",
+      "message": "Is my server healthy?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "tools_used": [],
+      "seconds": 0.0,
+      "answer": "Which server do you mean? Choose one from the list, or include its ID, such as SRV-02."
+    }
+  ]
+}

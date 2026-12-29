@@ -1,0 +1,106 @@
+{
+  "questions_covered": 18,
+  "questions_not_covered": 8,
+  "vector": {
+    "correct_first": 16,
+    "correct_in_top_3": 17,
+    "not_first": [
+      {
+        "question": "Flash disk has 5 percent life remaining",
+        "position": 4,
+        "first": [
+          "drive-lights"
+        ]
+      },
+      {
+        "question": "Which RAM slot has the bad stick?",
+        "position": 3,
+        "first": [
+          "memory-uncorrectable"
+        ]
+      }
+    ]
+  },
+  "keyword": {
+    "correct_first": 11,
+    "correct_in_top_3": 14,
+    "not_first": [
+      {
+        "question": "Disk is gone bad in my server, how to change it",
+        "position": 7,
+        "first": [
+          "drive-lights"
+        ]
+      },
+      {
+        "question": "Got a message that the disk may die any day",
+        "position": 8,
+        "first": [
+          "power-not-enough"
+        ]
+      },
+      {
+        "question": "I pushed in a second hard drive and nothing appears",
+        "position": 2,
+        "first": [
+          "drive-failed"
+        ]
+      },
+      {
+        "question": "Flash disk has 5 percent life remaining",
+        "position": null,
+        "first": [
+          "drive-lights"
+        ]
+      },
+      {
+        "question": "Fan is not running",
+        "position": 2,
+        "first": [
+          "fan-loud"
+        ]
+      },
+      {
+        "question": "Fans going crazy, sounds like an airplane",
+        "position": 3,
+        "first": [
+          "fan-rattle"
+        ]
+      },
+      {
+        "question": "Which RAM slot has the bad stick?",
+        "position": null,
+        "first": [
+          "memory-not-recognized"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "correct_first": 15,
+    "correct_in_top_3": 16,
+    "not_first": [
+      {
+        "question": "Flash disk has 5 percent life remaining",
+        "position": 5,
+        "first": [
+          "drive-lights"
+        ]
+      },
+      {
+        "question": "Fans going crazy, sounds like an airplane",
+        "position": 2,
+        "first": [
+          "fan-rattle"
+        ]
+      },
+      {
+        "question": "Which RAM slot has the bad stick?",
+        "position": 7,
+        "first": [
+          "memory-uncorrectable"
+        ]
+      }
+    ]
+  }
+}

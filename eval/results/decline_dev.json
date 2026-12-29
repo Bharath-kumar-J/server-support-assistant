@@ -1,0 +1,9 @@
+{
+  "questions": 65,
+  "correct": 63,
+  "wrongly_declined": [
+    "Fan number 2 is at 0 percent",
+    "The power cable is in but there are no lights"
+  ],
+  "wrongly_answered": []
+}

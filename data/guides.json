@@ -1,0 +1,791 @@
+{
+  "documents": {
+    "gen11": {
+      "title": "Troubleshooting Guide for HPE ProLiant Gen11 servers",
+      "part_number": "30-0E68E391-001",
+      "url": "https://www.hpe.com/info/gen11-troubleshooting"
+    },
+    "dl560-user": {
+      "title": "HPE ProLiant DL560 Gen10 Server User Guide",
+      "part_number": "876293-403",
+      "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=a00018772en_us"
+    },
+    "dl560-service": {
+      "title": "HPE ProLiant DL560 Gen10 Server Maintenance and Service Guide",
+      "part_number": "876291-404",
+      "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=a00018775en_us"
+    }
+  },
+  "notes": [
+    {
+      "id": "drive-failed",
+      "title": "A drive has failed",
+      "asks": [
+        "My disk is broken, what do I do?",
+        "How do I replace a failed hard drive?",
+        "A drive in the RAID array is dead"
+      ],
+      "summary": "A failed drive usually has to be replaced, but check the connections, firmware and drive status first.",
+      "steps": [
+        "Make sure your data is backed up.",
+        "Check that the drive and its cables are connected properly.",
+        "Look up the drive's status in HPE Smart Storage Administrator.",
+        "Check for newer storage controller firmware and system ROM.",
+        "Replace the drive with one of the same type (SAS, SATA or SSD) and the same size or larger."
+      ],
+      "caution": "Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Drives are failed",
+          "pages": "30-31"
+        },
+        {
+          "document": "dl560-user",
+          "section": "Hot-plug drive LED definitions",
+          "pages": "17-18"
+        },
+        {
+          "document": "dl560-service",
+          "section": "Removing and replacing a hot-plug SAS or SATA drive",
+          "pages": "49"
+        }
+      ]
+    },
+    {
+      "id": "drive-predicted",
+      "title": "A drive is predicted to fail (predictive failure)",
+      "asks": [
+        "What is a predictive failure?",
+        "A drive is about to fail",
+        "The disk has a pre-failure warning"
+      ],
+      "summary": "The drive still works, but the server expects it to fail. Back up the data now and plan a replacement.",
+      "steps": [
+        "Back up the data on the drive now.",
+        "Find the drive: its status light flashes amber, or amber and green if it belongs to a logical drive.",
+        "Get a replacement of the same type and the same size or larger.",
+        "Replace the drive before it fails."
+      ],
+      "caution": "Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.",
+      "sources": [
+        {
+          "document": "dl560-user",
+          "section": "Hot-plug drive LED definitions",
+          "pages": "17-18"
+        },
+        {
+          "document": "dl560-service",
+          "section": "Removing and replacing a hot-plug SAS or SATA drive",
+          "pages": "49"
+        },
+        {
+          "document": "gen11",
+          "section": "Drives are failed",
+          "pages": "30"
+        }
+      ]
+    },
+    {
+      "id": "drive-lights",
+      "title": "What the drive lights (LEDs) mean",
+      "asks": [
+        "What do the LED colors on a drive mean?",
+        "The drive light is blinking",
+        "Why is the disk light orange?"
+      ],
+      "summary": "Solid green means the drive is in use, flashing green means it is busy with a job such as rebuilding, flashing amber means it is predicted to fail, and solid amber means it has failed.",
+      "steps": [
+        "Solid green: the drive belongs to a logical drive.",
+        "Flashing green: it is rebuilding, being erased, or part of a RAID change.",
+        "Flashing amber and green: it belongs to a logical drive and is predicted to fail.",
+        "Flashing amber: it isn't configured and is predicted to fail.",
+        "Solid amber: it has failed.",
+        "Solid blue: software is pointing out this drive for you."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "dl560-user",
+          "section": "Hot-plug drive LED definitions",
+          "pages": "17-18"
+        }
+      ]
+    },
+    {
+      "id": "drive-nvme-removal",
+      "title": "Removing an NVMe drive safely",
+      "asks": [
+        "How do I remove an NVMe drive?",
+        "Can I hot swap an NVMe SSD?"
+      ],
+      "summary": "An NVMe drive must finish its work and be ejected before you take it out, or you can lose data.",
+      "steps": [
+        "Back up all server data.",
+        "Press the drive's power button to ask for removal.",
+        "Wait until the \"Do not remove\" light is off.",
+        "Take the drive out."
+      ],
+      "caution": "While the \"Do not remove\" light is on or flashing, the drive is still in use.",
+      "sources": [
+        {
+          "document": "dl560-user",
+          "section": "Smart Carrier NVMe (SCN) drive LED definitions",
+          "pages": "16-17"
+        },
+        {
+          "document": "dl560-service",
+          "section": "Removing and replacing an NVMe drive",
+          "pages": "49-50"
+        }
+      ]
+    },
+    {
+      "id": "drive-not-recognized",
+      "title": "The server doesn't recognize or detect a drive",
+      "asks": [
+        "A drive is missing",
+        "The new disk is not detected",
+        "The hard drive doesn't show up"
+      ],
+      "summary": "A missing drive is often caused by a loose connection, old firmware, or a drive the server or controller doesn't support.",
+      "steps": [
+        "Check for power problems and loose connections.",
+        "Check that the drive or backplane is cabled properly.",
+        "Look at the drive's lights.",
+        "Check that the server supports the drive.",
+        "Check for newer controller firmware and system ROM.",
+        "Try the drive in another bay to see if the bay is faulty.",
+        "If you use an array controller, check that the drive is part of an array."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Drives are not recognized",
+          "pages": "31"
+        }
+      ]
+    },
+    {
+      "id": "ssd-wear",
+      "title": "An SSD is worn out (Smart Wear error)",
+      "asks": [
+        "The SSD has reached its write limit",
+        "How long will my SSD last?",
+        "SSD wear warning"
+      ],
+      "summary": "An SSD can only be written to a limited amount. This warning means it is close to that limit and should be replaced.",
+      "steps": [
+        "Back up the data on the SSD.",
+        "Get a replacement of the same type and the same size or larger.",
+        "Replace the SSD."
+      ],
+      "caution": "Don't pull the drive if its \"Do not remove\" light is on. That could make a logical drive fail.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "SSD Smart Wear error",
+          "pages": "32-33"
+        },
+        {
+          "document": "dl560-user",
+          "section": "Hot-plug drive LED definitions",
+          "pages": "17-18"
+        }
+      ]
+    },
+    {
+      "id": "drive-move",
+      "title": "Moving drives to another bay or server",
+      "asks": [
+        "Can I move drives to another slot?",
+        "How do I move an array to a new server?"
+      ],
+      "summary": "You can move drives between bays or move a whole array to another controller, but only with the server off and the logical drive healthy.",
+      "steps": [
+        "Check that the logical drive's status is good.",
+        "Shut the server down. Drives can't be moved this way while it is running.",
+        "Move the drives to bays that the same controller can reach, or move the complete array to another controller."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Drive roaming",
+          "pages": "36"
+        }
+      ]
+    },
+    {
+      "id": "controller-redundancy",
+      "title": "Storage controllers are no longer redundant, or the cache is disabled",
+      "asks": [
+        "The RAID controller shows an error",
+        "The controller cache is disabled"
+      ],
+      "summary": "Paired storage controllers lose redundancy when they are damaged, badly seated, not compatible, or on old firmware. A missing energy pack can also cause it.",
+      "steps": [
+        "Check that the server supports both controllers and that they are compatible models.",
+        "Check that both controllers are seated properly.",
+        "Check that their firmware is current and compatible, and that their cache sizes match.",
+        "Check that the energy pack is installed and connected."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Controllers are no longer redundant",
+          "pages": "34-35"
+        }
+      ]
+    },
+    {
+      "id": "fan-failed",
+      "title": "A fan has failed or isn't working",
+      "asks": [
+        "A fan is broken",
+        "The fan is not spinning",
+        "How do I replace a fan?"
+      ],
+      "summary": "A failed fan reduces cooling. Check that it is seated properly, and replace it if it still doesn't work.",
+      "steps": [
+        "In iLO, open Power & Thermal, then Fans, and check each fan's status and speed.",
+        "Reseat the fan by following the server's service guide.",
+        "Check that every fan slot has a fan or a blank cover.",
+        "Check that cables aren't blocking the airflow.",
+        "Replace the fan if it still doesn't work."
+      ],
+      "caution": "Don't run the server for long with its cover off. Poor airflow can overheat and damage parts.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "General fan issues",
+          "pages": "37"
+        },
+        {
+          "document": "dl560-service",
+          "section": "Removing and replacing the hot-plug fan",
+          "pages": "54"
+        }
+      ]
+    },
+    {
+      "id": "fan-loud",
+      "title": "Fans are loud or running fast",
+      "asks": [
+        "Why are the fans so loud?",
+        "The fans run at full speed",
+        "The server makes a lot of noise"
+      ],
+      "summary": "Fans speed up when a sensor gets within about 10°C of its caution level, or when airflow is disturbed. Speeds above 60% are expected to be loud.",
+      "steps": [
+        "In iLO, open Power & Thermal and check the Fans and Temperatures tabs.",
+        "Update the iLO firmware and system BIOS.",
+        "Check that all air baffles and blank covers are in place.",
+        "Check that the right processor heatsink and fans are installed."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Fans running at a higher than expected speed",
+          "pages": "37-38"
+        }
+      ]
+    },
+    {
+      "id": "fan-rattle",
+      "title": "A fan rattles or makes a strange noise at low speed",
+      "asks": [
+        "A fan makes a strange sound",
+        "Clicking noise from the fan"
+      ],
+      "summary": "A rattling noise at low speed points to a bad fan, so replace it.",
+      "steps": [
+        "Find out which fan is making the noise.",
+        "Replace that fan by following the server's service guide."
+      ],
+      "caution": "Don't run the server for long with its cover off. Poor airflow can overheat and damage parts.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Excessive fan noise (low speeds)",
+          "pages": "38-39"
+        },
+        {
+          "document": "dl560-service",
+          "section": "Removing and replacing the hot-plug fan",
+          "pages": "54"
+        }
+      ]
+    },
+    {
+      "id": "overheating",
+      "title": "The server is too hot (high temperature, overheating)",
+      "asks": [
+        "The server is too hot",
+        "What temperature should the server room be?",
+        "High temperature warning"
+      ],
+      "summary": "High temperatures usually come from a warm room, blocked airflow or a fan problem. Fix the cooling quickly, because heat can damage parts.",
+      "steps": [
+        "In iLO, open Power & Thermal, then Temperatures, and find the hot sensor.",
+        "Check the room's cooling. Standard inlet air for the DL560 Gen10 is 10 to 35°C; look up the limit for your model.",
+        "Leave at least 7.6 cm (3 inches) of space in front of and behind the server.",
+        "Check that cables or other objects aren't blocking the airflow.",
+        "Check that all fans work and that all blank covers are in place."
+      ],
+      "caution": "Don't run the server for long with its cover off. Poor airflow can overheat and damage parts.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "General fan issues",
+          "pages": "37"
+        },
+        {
+          "document": "gen11",
+          "section": "Warnings and cautions",
+          "pages": "13"
+        },
+        {
+          "document": "dl560-user",
+          "section": "Environmental specifications",
+          "pages": "202"
+        }
+      ]
+    },
+    {
+      "id": "power-supply-failed",
+      "title": "A power supply has failed or isn't working",
+      "asks": [
+        "A power supply is broken",
+        "What do the power supply lights mean?",
+        "PSU failure"
+      ],
+      "summary": "First check that the power supply has input power and is seated properly. If the outlet works and the power supply still shows a fault, replace it.",
+      "steps": [
+        "Check that the power supply and its cord are connected properly.",
+        "Look at the power supply's light, if it has one.",
+        "If the light is red, replace the power supply.",
+        "If the light is off, check the outlet and cord. If they work and the light stays off, replace the power supply.",
+        "If the light is amber, the power supply is in standby. Press and hold the server's power button."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Power supply issues",
+          "pages": "22-23"
+        }
+      ]
+    },
+    {
+      "id": "power-redundancy",
+      "title": "Power supply redundancy is lost (no backup power supply)",
+      "asks": [
+        "Power redundancy is lost",
+        "Only one power supply is working",
+        "What happens if one PSU fails?"
+      ],
+      "summary": "The server is running on fewer power supplies than it should. If another one fails, the server can shut down.",
+      "steps": [
+        "Check that every power supply's cord is plugged in and its outlet has power.",
+        "Check that each power supply is seated properly.",
+        "Check that all power supplies have the same spare part number and are supported by the server.",
+        "Replace the faulty power supply if it has power but still doesn't work."
+      ],
+      "caution": "Don't unplug the power supply that still works.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Power supply issues",
+          "pages": "22-23"
+        },
+        {
+          "document": "dl560-user",
+          "section": "Systems Insight Display combined LED descriptions",
+          "pages": "15"
+        }
+      ]
+    },
+    {
+      "id": "no-power",
+      "title": "The server doesn't turn on or power up",
+      "asks": [
+        "The server won't turn on",
+        "The server is dead and does not start",
+        "The power button does nothing"
+      ],
+      "summary": "When a server won't turn on, check the simple things first: the outlet, cord, power strip and circuit breaker.",
+      "steps": [
+        "Press the power button firmly.",
+        "Check for loose connections and look at the power supply lights.",
+        "Test the outlet with another device.",
+        "Try a power cord and power strip that you know work.",
+        "Check that the circuit breaker is on.",
+        "Ask a qualified electrician to check the voltage."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Power source issues",
+          "pages": "23-24"
+        }
+      ]
+    },
+    {
+      "id": "power-not-enough",
+      "title": "Power problems after adding new hardware",
+      "asks": [
+        "The server fails after I added new parts",
+        "How much power does the server need?"
+      ],
+      "summary": "If problems start after you add parts such as drives, the server may need more power than its power supplies provide.",
+      "steps": [
+        "Remove the new part. If the problem goes away, the server needs more power supplies.",
+        "Check the Integrated Management Log in iLO for power messages.",
+        "Use the HPE Power Advisor to work out how much power the server needs."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Power supply issues",
+          "pages": "23"
+        }
+      ]
+    },
+    {
+      "id": "memory-correctable",
+      "title": "Memory errors the server can correct (DIMM may fail soon)",
+      "asks": [
+        "Corrected memory errors",
+        "A DIMM has a pre-failure warning",
+        "Memory error warning"
+      ],
+      "summary": "The server is still fixing these memory errors, but there are too many of them. Update the system ROM, then replace the memory module.",
+      "steps": [
+        "Find the memory module named in the warning.",
+        "Update the system ROM to the latest version.",
+        "Shut the server down and unplug the power cords.",
+        "Replace the memory module (DIMM)."
+      ],
+      "caution": "Protect parts from static electricity, and hold a memory module only by its side edges.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Correctable memory error threshold exceeded",
+          "pages": "44"
+        },
+        {
+          "document": "gen11",
+          "section": "DIMM handling guidelines",
+          "pages": "43"
+        },
+        {
+          "document": "dl560-service",
+          "section": "Removing and replacing a DIMM",
+          "pages": "59"
+        }
+      ]
+    },
+    {
+      "id": "memory-uncorrectable",
+      "title": "Memory errors the server can't correct (crash, blue screen, sudden restart)",
+      "asks": [
+        "The server crashes with memory errors",
+        "Uncorrectable memory error",
+        "Blue screen caused by bad RAM"
+      ],
+      "summary": "These memory errors can crash, freeze or restart the server. The memory module may be loose or may have failed.",
+      "steps": [
+        "Shut the server down and unplug the power cords.",
+        "Reseat the memory module (DIMM).",
+        "Update the system ROM to the latest version.",
+        "Replace the memory module if the errors continue."
+      ],
+      "caution": "Protect parts from static electricity, and hold a memory module only by its side edges.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Uncorrectable memory error",
+          "pages": "44-45"
+        },
+        {
+          "document": "gen11",
+          "section": "DIMM handling guidelines",
+          "pages": "43"
+        },
+        {
+          "document": "dl560-service",
+          "section": "Removing and replacing a DIMM",
+          "pages": "59"
+        }
+      ]
+    },
+    {
+      "id": "memory-handling",
+      "title": "How to handle and install a memory module (DIMM)",
+      "asks": [
+        "How do I install a memory module?",
+        "How do I hold a DIMM?"
+      ],
+      "summary": "Memory modules are easy to damage. Hold them by the side edges, and never touch the contacts or bend them.",
+      "steps": [
+        "Protect the module from static electricity.",
+        "Hold it only by its side edges, and don't touch the contacts along the bottom.",
+        "Open the slot and line the module up with it.",
+        "Press gently along the top with two fingers until it is seated."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "DIMM handling guidelines",
+          "pages": "43"
+        }
+      ]
+    },
+    {
+      "id": "memory-not-recognized",
+      "title": "The server doesn't recognize or show all its memory (RAM)",
+      "asks": [
+        "The server shows less memory than installed",
+        "New RAM is not detected"
+      ],
+      "summary": "Missing memory is often caused by a loose or unsupported module, or by modules in the wrong slots.",
+      "steps": [
+        "Check that the server supports the memory type and amount.",
+        "Check that the modules are in the right slots and that the matching processor is installed.",
+        "Check the Integrated Management Log in iLO for memory messages.",
+        "Reseat the memory modules.",
+        "Update the system ROM.",
+        "Replace any faulty modules."
+      ],
+      "caution": "Protect parts from static electricity, and hold a memory module only by its side edges.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Server fails to recognize existing memory",
+          "pages": "40"
+        },
+        {
+          "document": "gen11",
+          "section": "Server fails to recognize new memory",
+          "pages": "41"
+        }
+      ]
+    },
+    {
+      "id": "memory-find-faulty",
+      "title": "Finding out which memory module (DIMM) is faulty",
+      "asks": [
+        "Which memory module is faulty?",
+        "How do I test the DIMMs?"
+      ],
+      "summary": "If you don't know which module is faulty, test them in small groups and swap in one that you know works.",
+      "steps": [
+        "Test one memory channel at a time with the other modules removed.",
+        "Swap each module in that channel with one that you know works.",
+        "Replace the module that causes the error."
+      ],
+      "caution": "Protect parts from static electricity, and hold a memory module only by its side edges.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Isolating and minimizing the memory configuration",
+          "pages": "42"
+        }
+      ]
+    },
+    {
+      "id": "firmware-update",
+      "title": "Updating firmware (iLO, BIOS, system ROM)",
+      "asks": [
+        "How do I update the firmware?",
+        "How do I update iLO?",
+        "How do I update the BIOS?"
+      ],
+      "summary": "Updating the firmware fixes many common problems. Get updates only from HPE, and save the Active Health System log before you change anything.",
+      "steps": [
+        "Download the Active Health System log first.",
+        "Get the Service Pack for ProLiant (SPP), or the update for one part, from HPE's support site.",
+        "If the server uses a TPM and Windows BitLocker, turn BitLocker off first.",
+        "Install the update.",
+        "Subscribe to HPE's update notices so you hear about new versions."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Updating the firmware",
+          "pages": "16"
+        },
+        {
+          "document": "gen11",
+          "section": "Diagnosing a server remotely",
+          "pages": "15"
+        }
+      ]
+    },
+    {
+      "id": "bitlocker",
+      "title": "BitLocker and TPM before maintenance",
+      "asks": [
+        "Do I need to disable BitLocker?",
+        "BitLocker and TPM during maintenance"
+      ],
+      "summary": "On a server with a TPM and Windows BitLocker, turn BitLocker off before certain maintenance work.",
+      "steps": [
+        "Turn BitLocker off before you update early boot parts, clear or disable the TPM, add a storage controller or network card, or move a protected drive to another server.",
+        "Do the maintenance.",
+        "Turn BitLocker back on when you have finished."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Updates with HPE Trusted Platform Module (TPM) and BitLocker enabled",
+          "pages": "16"
+        }
+      ]
+    },
+    {
+      "id": "ahs-log",
+      "title": "Downloading the Active Health System (AHS) log",
+      "asks": [
+        "How do I download the AHS log?",
+        "Where is the Active Health System log?"
+      ],
+      "summary": "The Active Health System log is a single file that HPE support uses to study a server. The easiest way to get it is through iLO.",
+      "steps": [
+        "In iLO, open Information, then Active Health System Log.",
+        "Choose the dates to include. The default is the last seven days.",
+        "Add your support case number if you have one.",
+        "Select Download and save the file."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Downloading the Active Health System Log for a date range",
+          "pages": "70-71"
+        }
+      ]
+    },
+    {
+      "id": "before-support",
+      "title": "What to collect before contacting HPE support",
+      "asks": [
+        "What do I need before I call support?",
+        "Which logs should I send to HPE?"
+      ],
+      "summary": "Collect the logs and error messages first so support can find the problem faster.",
+      "steps": [
+        "Download the Active Health System log. It includes the Integrated Management Log and startup error messages.",
+        "Save the operating system's logs.",
+        "Write down any error messages and what was happening at the time."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Collecting symptoms and important information",
+          "pages": "13"
+        }
+      ]
+    },
+    {
+      "id": "remote-diagnosis",
+      "title": "Checking a server remotely with iLO",
+      "asks": [
+        "How do I check a server remotely?",
+        "How do I see server health in iLO?"
+      ],
+      "summary": "You can check a server's health and logs from anywhere through iLO.",
+      "steps": [
+        "Download the Active Health System log before you change anything.",
+        "Sign in to the server's iLO.",
+        "Look at the health information and logs.",
+        "If you can't fix the problem from there, open a support case."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Diagnosing a server remotely",
+          "pages": "14-15"
+        }
+      ]
+    },
+    {
+      "id": "minimum-setup",
+      "title": "Testing a server with the fewest parts (minimum configuration)",
+      "asks": [
+        "What is a minimum configuration?",
+        "How do I find which part causes the problem?"
+      ],
+      "summary": "Removing optional parts helps you find the one that causes a problem. Do this when support asks you to.",
+      "steps": [
+        "Look up the minimum setup in the server's user guide.",
+        "Remove extra fans, extra power supplies, all drives and all expansion cards.",
+        "Leave one power supply in place.",
+        "Test the server again."
+      ],
+      "caution": "Don't remove processors or heatsinks. Only an authorized service provider should do that.",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Breaking down the server to the minimum hardware configuration",
+          "pages": "15-16"
+        }
+      ]
+    },
+    {
+      "id": "static-electricity",
+      "title": "Preventing static electricity damage",
+      "asks": [
+        "How do I avoid static damage?",
+        "Do I need a wrist strap?"
+      ],
+      "summary": "Static electricity from your body can damage server parts, so ground yourself before you touch them.",
+      "steps": [
+        "Wear a wrist strap that is connected to a grounded workstation or the server's case.",
+        "Keep parts in their static-safe packaging until you need them.",
+        "Don't touch pins or circuits."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "gen11",
+          "section": "Electrostatic discharge",
+          "pages": "13"
+        }
+      ]
+    },
+    {
+      "id": "health-light",
+      "title": "What the server's health light (amber or red) means",
+      "asks": [
+        "What does the amber health light mean?",
+        "Why is the server's front light red?"
+      ],
+      "summary": "On the DL560 Gen10, amber usually means something is degraded or may fail soon, and red means something has failed or is critical.",
+      "steps": [
+        "Amber: for example, one failed fan, lost power supply redundancy, or a memory module that may fail soon.",
+        "Red: for example, two or more failed fans, a failed memory module, or a critical temperature.",
+        "Open iLO to see which part has the problem."
+      ],
+      "caution": "",
+      "sources": [
+        {
+          "document": "dl560-user",
+          "section": "Systems Insight Display combined LED descriptions",
+          "pages": "14-16"
+        }
+      ]
+    }
+  ]
+}

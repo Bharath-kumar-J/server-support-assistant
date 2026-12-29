@@ -1,0 +1,106 @@
+{
+  "questions_covered": 43,
+  "questions_not_covered": 22,
+  "vector": {
+    "correct_first": 42,
+    "correct_in_top_3": 43,
+    "not_first": [
+      {
+        "question": "Memory module reported as degraded",
+        "position": 3,
+        "first": [
+          "memory-find-faulty"
+        ]
+      }
+    ]
+  },
+  "keyword": {
+    "correct_first": 35,
+    "correct_in_top_3": 40,
+    "not_first": [
+      {
+        "question": "One of my hard disks died, what now?",
+        "position": 2,
+        "first": [
+          "drive-predicted"
+        ]
+      },
+      {
+        "question": "The server says a drive will fail soon",
+        "position": 2,
+        "first": [
+          "health-light"
+        ]
+      },
+      {
+        "question": "New SSD isn't showing up",
+        "position": 2,
+        "first": [
+          "ssd-wear"
+        ]
+      },
+      {
+        "question": "Can I take the drives out and use them in my other machine?",
+        "position": 7,
+        "first": [
+          "drive-nvme-removal"
+        ]
+      },
+      {
+        "question": "Memory module reported as degraded",
+        "position": 4,
+        "first": [
+          "health-light"
+        ]
+      },
+      {
+        "question": "Smart Wear message for my solid state disk",
+        "position": 2,
+        "first": [
+          "drive-lights"
+        ]
+      },
+      {
+        "question": "Can I put my disks into a different server?",
+        "position": null,
+        "first": [
+          "drive-predicted"
+        ]
+      },
+      {
+        "question": "What information does support need from me?",
+        "position": 3,
+        "first": [
+          "remote-diagnosis"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "correct_first": 40,
+    "correct_in_top_3": 41,
+    "not_first": [
+      {
+        "question": "Can I take the drives out and use them in my other machine?",
+        "position": 2,
+        "first": [
+          "drive-nvme-removal"
+        ]
+      },
+      {
+        "question": "Memory module reported as degraded",
+        "position": 4,
+        "first": [
+          "memory-find-faulty"
+        ]
+      },
+      {
+        "question": "Can I put my disks into a different server?",
+        "position": 5,
+        "first": [
+          "drive-not-recognized"
+        ]
+      }
+    ]
+  }
+}

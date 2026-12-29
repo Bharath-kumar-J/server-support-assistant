@@ -1,0 +1,8 @@
+torch==2.16.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+nltk==3.10.4
+fastapi==0.170.3
+uvicorn==0.58.0
+httpx==0.29.0
+pytest==9.2.0

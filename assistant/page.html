@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server support assistant</title>
+<style>
+  :root {
+    --bg: #f4f5f3; --panel: #ffffff; --text: #1c2321; --muted: #5b6662; --line: #d9dedb; --accent: #17614f;
+    --accent-text: #ffffff; --mine: #e3eeea; --critical: #b3261e; --warning: #8a5300; --healthy: #2c6b3f;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816; --panel: #1d2320; --text: #e8ecea; --muted: #a3aeaa; --line: #343c38; --accent: #6cc5ac;
+      --accent-text: #0d1f1a; --mine: #24382f; --critical: #ff9c94; --warning: #f0b45c; --healthy: #86cf9b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  aside { width: 270px; flex: none; padding: 20px 12px; border-right: 1px solid var(--line); overflow-y: auto; }
+  aside h1 { font-size: 17px; margin: 0 8px 2px; }
+  aside p { margin: 0 8px 16px; color: var(--muted); font-size: 13px; }
+  .server { display: block; width: 100%; padding: 8px; border: 1px solid transparent; border-radius: 6px; background: none; text-align: left; cursor: pointer; }
+  .server:hover { background: var(--panel); }
+  .server[aria-pressed="true"] { background: var(--panel); border-color: var(--accent); }
+  .server span { display: block; font-size: 13px; color: var(--muted); }
+  .server .critical { color: var(--critical); } .server .warning, .server .notice { color: var(--warning); } .server .healthy { color: var(--healthy); }
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #log { flex: 1; overflow-y: auto; padding: 24px; }
+  .message { max-width: 720px; margin: 0 auto 16px; padding: 12px 16px; border-radius: 8px; background: var(--panel); white-space: pre-line; overflow-wrap: anywhere; }
+  .message.mine { background: var(--mine); }
+  .message details { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .message summary { cursor: pointer; }
+  .message a { color: var(--accent); }
+  .message ul { margin: 4px 0 0; padding-left: 18px; white-space: normal; }
+  .confirm { display: block; margin-top: 12px; }
+  .primary { padding: 9px 16px; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-text); font-weight: 600; cursor: pointer; }
+  .primary:disabled { opacity: .55; cursor: default; }
+  #suggestions { max-width: 768px; width: 100%; margin: 0 auto; padding: 0 24px 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  #suggestions button { padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 13px; cursor: pointer; }
+  form { max-width: 768px; width: 100%; margin: 0 auto; padding: 0 24px 20px; display: flex; gap: 8px; }
+  form input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  @media (max-width: 720px) {
+    body { flex-direction: column; }
+    aside { width: 100%; max-height: 34vh; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px; }
+    #log { padding: 16px; } #suggestions, form { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Server support</h1>
+  <p>Personal demo with made-up servers. Not an HPE product.</p>
+  <div id="servers"></div>
+</aside>
+<main>
+  <div id="log" aria-live="polite"></div>
+  <div id="suggestions"></div>
+  <form id="form">
+    <input id="input" aria-label="Your message" placeholder="Ask about a server problem" maxlength="1000" autocomplete="off" required>
+    <button class="primary" id="send">Send</button>
+  </form>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let selected = null, busy = false;
+
+function add(tag, parent, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function show(text, mine) {
+  const box = add("div", $("log"), text, "message" + (mine ? " mine" : ""));
+  box.scrollIntoView({ block: mine ? "end" : "start" });
+  return box;
+}
+
+async function call(path, options) {
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "The request didn't work.");
+  return data;
+}
+
+function suggest() {
+  const ideas = selected
+    ? ["What's wrong with this server?", "Open a ticket for this", "How do I download the Active Health System log?"]
+    : ["Which servers need attention?", "What does a flashing amber drive light mean?", "Why do fans get loud?"];
+  $("suggestions").replaceChildren();
+  for (const idea of ideas) add("button", $("suggestions"), idea).onclick = () => send(idea);
+}
+
+function select(id) {
+  selected = selected === id ? null : id;
+  for (const button of document.querySelectorAll(".server")) button.setAttribute("aria-pressed", button.dataset.id === selected);
+  $("input").placeholder = selected ? `Ask about ${selected}` : "Ask about a server problem";
+  suggest();
+}
+
+async function loadServers() {
+  for (const server of await call("/servers")) {
+    const button = add("button", $("servers"), "", "server");
+    button.dataset.id = server.id;
+    button.setAttribute("aria-pressed", "false");
+    add("strong", button, `${server.id} ${server.host}`);
+    add("span", button, server.model);
+    const count = `${server.problems} problem${server.problems === 1 ? "" : "s"}`;
+    add("span", button, server.problems ? `${server.status[0].toUpperCase()}${server.status.slice(1)}, ${count}` : "Healthy", server.status);
+    button.onclick = () => select(server.id);
+  }
+}
+
+function showConfirm(box, ticket) {
+  const button = add("button", box, "Create ticket", "primary confirm");
+  button.onclick = async () => {
+    button.disabled = true;
+    try {
+      const created = await call(`/tickets/${ticket.id}/confirm`, { method: "POST" });
+      button.remove();
+      show(`Ticket ${created.number} is created. This is a demo, so nothing was sent to HPE.`);
+    } catch (error) {
+      button.disabled = false;
+      show(error.message);
+    }
+  };
+}
+
+function showSources(box, sources) {
+  const details = add("details", box);
+  add("summary", details, "Based on these HPE guides");
+  const list = add("ul", details);
+  for (const source of sources) {
+    const item = add("li", list);
+    const link = add("a", item, source.title);
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    item.append(`, "${source.section}", page ${source.pages}`);
+  }
+}
+
+async function send(text) {
+  if (busy) return;
+  busy = $("send").disabled = true;
+  show(text, true);
+  const waiting = show("Checking…");
+  try {
+    const reply = await call("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, server_id: selected }),
+    });
+    waiting.remove();
+    const box = show(reply.answer);
+    if (reply.ticket) showConfirm(box, reply.ticket);
+    if (reply.sources.length) showSources(box, reply.sources);
+  } catch (error) {
+    waiting.textContent = `That didn't work: ${error.message}`;
+  }
+  busy = $("send").disabled = false;
+  $("input").focus({ preventScroll: true });
+}
+
+$("form").onsubmit = event => {
+  event.preventDefault();
+  const text = $("input").value.trim();
+  if (!text || busy) return;
+  $("input").value = "";
+  send(text);
+};
+
+suggest();
+show("Choose a server and ask what's wrong with it, or ask a general question about fixing servers.");
+loadServers().catch(error => show(`I couldn't load the servers: ${error.message}`));
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "questions_covered": 22,
+  "questions_not_covered": 8,
+  "vector": {
+    "correct_first": 22,
+    "correct_in_top_3": 22,
+    "not_first": []
+  },
+  "keyword": {
+    "correct_first": 19,
+    "correct_in_top_3": 21,
+    "not_first": [
+      {
+        "question": "Smart Wear message for my solid state disk",
+        "position": 2,
+        "first": [
+          "drive-lights"
+        ]
+      },
+      {
+        "question": "Can I put my disks into a different server?",
+        "position": null,
+        "first": [
+          "drive-predicted"
+        ]
+      },
+      {
+        "question": "What information does support need from me?",
+        "position": 3,
+        "first": [
+          "remote-diagnosis"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "correct_first": 21,
+    "correct_in_top_3": 21,
+    "not_first": [
+      {
+        "question": "Can I put my disks into a different server?",
+        "position": 5,
+        "first": [
+          "drive-not-recognized"
+        ]
+      }
+    ]
+  }
+}
